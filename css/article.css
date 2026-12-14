@@ -194,9 +194,21 @@
   margin: 0;
 }
 
-/* Tablet (768px and up): 760px content width, body text narrows to a 680px reading column */
+/* Large phones (640px and up): wider hero image and slightly larger section heading */
+@media (min-width: 640px) {
+  .article-hero-img {
+    aspect-ratio: 2 / 1; /* Between the mobile 3:2 and tablet 5:2 shapes */
+  }
+
+  .article-recent-heading {
+    font-size: 1.75rem; /* 28px heading */
+  }
+}
+
+/* Tablet (768px to 1279px): Figma 760px tablet column, body text narrows to a 680px reading column */
 @media (min-width: 768px) {
   .article-header {
+    max-width: 800px; /* 760px content + 20px padding on each side */
     padding-top: 48px;
   }
 
@@ -218,6 +230,10 @@
     padding: 48px 20px 64px;
   }
 
+  .article-recent-inner {
+    max-width: 760px; /* Keeps the stacked cards at the 760px tablet width */
+  }
+
   .article-recent-top {
     flex-direction: row; /* Heading on the left, "View all" link on the right */
     justify-content: space-between;
@@ -237,9 +253,21 @@
   }
 }
 
+/* Laptop (1024px and up): same tablet layout with more space around the header and body */
+@media (min-width: 1024px) {
+  .article-header {
+    padding-top: 52px;
+  }
+
+  .article-content {
+    padding-top: 40px;
+  }
+}
+
 /* Desktop (1280px and up): 1240px max width, meta and body side by side, three-card row */
 @media (min-width: 1280px) {
   .article-header {
+    max-width: 1240px; /* Opens up to the full desktop width */
     padding-top: 56px;
   }
 
@@ -268,6 +296,10 @@
   .article-body {
     flex: 1;
     max-width: 732px; /* 732px body text column */
+  }
+
+  .article-recent-inner {
+    max-width: 1240px; /* Opens up to the full desktop width */
   }
 
   .article-recent-heading {
