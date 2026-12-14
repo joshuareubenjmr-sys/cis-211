@@ -523,6 +523,66 @@ textarea {
   grid-column: 1 / -1;
 }
 
+/* Journal, Article + Careers pages: footer fit on phones and tablets */
+/* Only applies to pages with body class "journal-page" or "careers-page"; the shared footer is unchanged elsewhere.
+   Mobile (default): links wrap and center above the copyright, image and logo shrink to the screen width */
+.journal-page footer,
+.careers-page footer {
+  height: auto; /* Grows with its content instead of the fixed 588px */
+  gap: 24px;
+  padding-bottom: 24px;
+}
+
+.journal-page footer nav,
+.careers-page footer nav {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.journal-page footer nav ul,
+.careers-page footer nav ul {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px; /* 4px between rows, 16px between links */
+}
+
+.journal-page footer .footerImage,
+.careers-page footer .footerImage {
+  height: 120px; /* Shorter image strip on phones */
+}
+
+.journal-page footer .footerLogo,
+.careers-page footer .footerLogo {
+  height: auto;
+  aspect-ratio: 1240 / 204; /* Keeps the whole logo visible at any width */
+  background-size: contain;
+}
+
+/* Tablet (768px and up): links on the left, copyright on the right, full 280px image */
+@media (min-width: 768px) {
+  .journal-page footer nav,
+  .careers-page footer nav {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .journal-page footer .footerImage,
+  .careers-page footer .footerImage {
+    height: 280px;
+  }
+}
+
+/* Desktop (1280px and up): back to the shared 588px footer */
+@media (min-width: 1280px) {
+  .journal-page footer,
+  .careers-page footer {
+    height: 588px;
+    gap: 0;
+    padding-bottom: 1.25rem;
+  }
+}
+
 
 /* Journal: Fonts (Figma fonts, only used inside the journal sections) */
 .journal-hero,
